@@ -1,0 +1,74 @@
+# Do I Walk Faster with Headphones On?
+
+DSA210 course project, Emre Duman, Sabancı University
+
+**Status:** hypotheses defined, analysis not started yet.
+
+## Motivation
+
+My phone has recorded how I walk since April 2022, and also when I listen to
+audio through headphones. I want to know whether the two are connected.
+
+## Data
+
+All data is my own, exported from Apple Health (April 2022 to December 2026).
+
+| Record | Count | Used for |
+|---|---|---|
+| Walking speed | 71,310 | Main outcome |
+| Headphone audio exposure | 30,114 | Detecting headphone use during a walk |
+| Step count | 61,040 | Daily activity |
+| Walking asymmetry | 43,642 | Recovery after surgery |
+
+Raw data is not published here because it is personal health data.
+
+## Hypotheses
+
+Written before running any test on the outcomes.
+
+**Main: headphones and walking speed**
+- H0: My mean walking speed is the same with and without headphones.
+- H1: My mean walking speed is higher with headphones.
+
+**Secondary: exam periods**
+- H0: My daily step count is the same in exam periods and other days of the same term.
+- H1: My daily step count is lower in exam periods.
+
+Midterms and finals are tested separately, from Spring 2024 to Fall 2026.
+- Finals use the official dates. Midterms are approximated as teaching weeks 5 to 8.
+- Dates are in `reference/exam_periods.csv`, from the university's academic calendar.
+- Spring breaks, 10 January to 20 February 2025 (surgery and crutches) and days
+  between the end of classes and finals are left out.
+- Fall 2023 is left out because I was in the preparatory year, which had a different schedule.
+- I had seen monthly step totals, including a low November 2026, before defining
+  this test. I will report it with and without Fall 2026.
+
+**Secondary: recovery after leg surgery**
+
+I had leg surgery on 10 January 2025 and used crutches for six weeks.
+- H0: My walking speed and asymmetry in those six weeks match the three months before.
+- H1: I walked more slowly and less evenly in those six weeks.
+- I will also plot weekly medians to see when they returned to the earlier level.
+
+**Exploratory: buying a car**
+
+I bought a car in August 2025. I will compare daily steps in the same calendar
+months before and after. I had already seen monthly step totals when I added
+this question, so it is exploratory and not a formal test.
+
+## Planned method
+
+1. Label a walking record "headphones" if audio covers at least 80% of it, and
+   "no headphones" if there is no audio. Leave out records in between.
+2. Keep days with at least 3 records of each kind (385 days before exclusions) and compare the
+   two daily means with a paired test. The main analysis excludes 10 January to
+   20 February 2025 (surgery and crutches). I repeat it with those days included.
+3. Check whether the result holds after accounting for walk duration and hour.
+4. Train a model that predicts headphone use from speed, duration and hour.
+
+## Known limitations
+
+- Headphone records do not show whether the audio was music, a podcast or a video.
+- Midterm dates are approximate, so real differences may look smaller than they are.
+- This is observational data, so it cannot prove that headphones cause a change.
+- The phone only records walks when I carry it.
