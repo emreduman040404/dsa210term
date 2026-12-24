@@ -1,4 +1,4 @@
-""Extract the needed records from an Apple Health export into a CSV file.
+"""Extract the needed records from an Apple Health export into a CSV file.
 
 Usage: python src/extract_health.py data/export.zip data/records.csv
 """
