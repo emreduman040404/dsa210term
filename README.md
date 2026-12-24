@@ -72,3 +72,7 @@ this question, so it is exploratory and not a formal test.
 - Midterm dates are approximate, so real differences may look smaller than they are.
 - This is observational data, so it cannot prove that headphones cause a change.
 - The phone only records walks when I carry it.
+
+## AI assistance
+
+I used Claude (Anthropic) for planning, code and drafting.
