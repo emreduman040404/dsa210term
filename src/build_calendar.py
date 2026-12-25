@@ -2,8 +2,8 @@
 
 Usage: python src/build_calendar.py reference/exam_periods.csv
 Source: https://www.sabanciuniv.edu/en/academic-calendar
-Midterms are approximate: teaching weeks 5 to 8, where week 1 contains the
-first day of classes.
+Midterms are approximate, where week 1 contains the first day of classes:
+first midterms are teaching weeks 5 to 8, second midterms are weeks 9 to 11.
 """
 import csv
 import sys
@@ -24,11 +24,14 @@ def main(path):
     with open(path, "w", newline="", encoding="utf-8") as out:
         writer = csv.writer(out)
         writer.writerow(["term", "classes_start", "classes_end", "midterm_start",
-                         "midterm_end", "finals_start", "finals_end"])
+                         "midterm_end", "second_midterm_start",
+                         "second_midterm_end", "finals_start", "finals_end"])
         for term, (first, last, f_start, f_end) in TERMS.items():
             monday = first - timedelta(days=first.weekday())
             writer.writerow([term, first, last, monday + timedelta(weeks=4),
-                             monday + timedelta(weeks=8, days=-1), f_start, f_end])
+                             monday + timedelta(weeks=8, days=-1),
+                             monday + timedelta(weeks=8),
+                             monday + timedelta(weeks=11, days=-1), f_start, f_end])
 
 
 if __name__ == "__main__":
