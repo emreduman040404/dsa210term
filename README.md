@@ -2,7 +2,7 @@
 
 DSA210 course project, Emre Duman, Sabancı University
 
-**Status:** hypotheses defined, analysis not started yet.
+**Status:** data cleaned, tests not run yet.
 
 ## Motivation
 
@@ -22,6 +22,14 @@ All data is my own, exported from Apple Health (April 2022 to December 2026).
 
 Raw data is not published here because it is personal health data.
 
+## Data cleaning
+
+- `src/extract_health.py` reads the export and keeps only the records needed.
+- `src/clean_data.py` removes duplicate records, measures how much of each walk
+  had audio, and labels every day by exam period.
+- Of 71,297 walking records, 2,839 are with headphones, 67,759 without, and 699
+  are mixed and left out.
+
 ## Hypotheses
 
 Written before running any test on the outcomes.
@@ -35,7 +43,8 @@ Written before running any test on the outcomes.
 - H1: My daily step count is lower in exam periods.
 
 Midterms and finals are tested separately, from Spring 2024 to Fall 2026.
-- Finals use the official dates. Midterms are approximated as teaching weeks 5 to 8.
+- Finals use the official dates. First midterms are approximated as teaching weeks 5 to 8.
+- Second midterms usually come about three weeks later, so weeks 9 to 11 are not counted as normal days.
 - Dates are in `reference/exam_periods.csv`, from the university's academic calendar.
 - Spring breaks, 10 January to 20 February 2025 (surgery and crutches) and days
   between the end of classes and finals are left out.
@@ -60,9 +69,10 @@ this question, so it is exploratory and not a formal test.
 
 1. Label a walking record "headphones" if audio covers at least 80% of it, and
    "no headphones" if there is no audio. Leave out records in between.
-2. Keep days with at least 3 records of each kind (385 days before exclusions) and compare the
-   two daily means with a paired test. The main analysis excludes 10 January to
-   20 February 2025 (surgery and crutches). I repeat it with those days included.
+2. Keep days with at least 3 records of each kind (385 days) and compare the
+   two daily means with a paired test. No day between 10 January and
+   20 February 2025 (surgery and crutches) meets this rule, so that period does not
+   affect the main test.
 3. Check whether the result holds after accounting for walk duration and hour.
 4. Train a model that predicts headphone use from speed, duration and hour.
 
