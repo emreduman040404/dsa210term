@@ -2,7 +2,7 @@
 
 DSA210 course project, Emre Duman, Sabancı University
 
-**Status:** main test done, checks for walk duration and hour are next.
+**Status:** headphone and exam tests done, recovery test and prediction model are next.
 
 ## Motivation
 
@@ -51,6 +51,7 @@ Midterms and finals are tested separately, from Spring 2024 to Fall 2026.
 - Finals use the official dates. First midterms are approximated as teaching weeks 5 to 8.
 - Second midterms usually come about three weeks later, so weeks 9 to 11 are not counted as normal days.
 - Dates are in `reference/exam_periods.csv`, from the university's academic calendar.
+- `reference/exam_dates.csv` has my real exam dates, which I collected after this test.
 - Spring breaks, 10 January to 20 February 2025 (surgery and crutches) and days
   between the end of classes and finals are left out.
 - Fall 2023 is left out because I was in the preparatory year, which had a different schedule.
@@ -97,14 +98,31 @@ monthly step totals when I added this question, so it is exploratory and not a f
 
 ## Results so far
 
-[Notebook 2](notebooks/02_headphones_and_speed.ipynb): on the same day, I walk 0.09 km/h
-(2%) faster with headphones (95% CI 0.04 to 0.14, one-sided p < 0.001, 385 days). The
-effect is small and not stable: positive from 2022 to 2024, negative in 2025 and 2026.
+**Headphones and speed** ([Notebook 2](notebooks/02_headphones_and_speed.ipynb),
+[Notebook 3](notebooks/03_checks.ipynb))
+- On the same day I walk 0.09 km/h (2%) faster with headphones (one-sided p < 0.001, 385 days).
+- After accounting for walk length and hour, the average effect is weaker: 0.04 km/h.
+- The average hides a change. At university before my surgery I was about 0.4 km/h faster
+  with headphones. Since the surgery I am about 0.3 km/h slower.
+
+**Exams** ([Notebook 4](notebooks/04_exams.ipynb))
+- I walk about 680 steps a day less in first midterm weeks (Holm p = 0.011). Without
+  Fall 2026 the difference is about 500 steps and is no longer significant.
+- There is no clear change in steps during finals or in bedtime during midterm weeks.
+- I go to bed about 27 minutes later in finals, but this is not significant (Holm p = 0.098).
+
+**The night before an exam** ([Notebook 5](notebooks/05_exam_eves.ipynb), exploratory)
+- I replaced the guessed midterm weeks with the real dates of 65 exams. Only 23 of my 41
+  midterms fell in the weeks I had assumed.
+- The night before an exam I go to bed about one hour later (95% CI 0.5 to 1.5 hours,
+  Holm p < 0.001).
+- I am up between 03:00 and 06:00 on 75% of these nights, against 46% of normal nights.
 
 ## Known limitations
 
 - Headphone records do not show whether the audio was music, a podcast or a video.
 - Bedtime is an estimate: I may lie awake, or be up without carrying my phone.
+- The midterm window is four weeks long, so a few very late nights can disappear in the average.
 - Midterm dates are approximate, so real differences may look smaller than they are.
 - I started driving at about the same time as I stopped using crutches, so changes after
   early 2025 cannot be assigned to one or the other.
