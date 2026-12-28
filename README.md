@@ -2,7 +2,7 @@
 
 DSA210 course project, Emre Duman, Sabancı University
 
-**Status:** data cleaned, tests not run yet.
+**Status:** data cleaned and explored, tests not run yet.
 
 ## Motivation
 
@@ -29,6 +29,11 @@ Raw data is not published here because it is personal health data.
   had audio, and labels every day by exam period.
 - Of 71,297 walking records, 2,839 are with headphones, 67,759 without, and 699
   are mixed and left out.
+
+## Exploration
+
+[Notebook 1](notebooks/01_exploration.ipynb) shows my daily steps, when I use
+headphones, my walking speed, and how my walking recovered after surgery.
 
 ## Hypotheses
 
