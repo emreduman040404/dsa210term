@@ -2,7 +2,7 @@
 
 DSA210 course project, Emre Duman, Sabancı University
 
-**Status:** data cleaned and explored, tests not run yet.
+**Status:** main test done, checks for walk duration and hour are next.
 
 ## Motivation
 
@@ -57,6 +57,19 @@ Midterms and finals are tested separately, from Spring 2024 to Fall 2026.
 - I had seen monthly step totals, including a low November 2026, before defining
   this test. I will report it with and without Fall 2026.
 
+**Secondary: bedtime in exam periods**
+- H0: I go to bed at the same time in exam periods and other days of the same term.
+- H1: I go to bed later in exam periods.
+
+I estimate bedtime from step records: it is the start of the longest gap without steps
+between 20:00 and 14:00 the next day.
+- The gap must last 3 to 14 hours. This gives a bedtime for 88% of nights.
+- Periods and excluded days are the same as in the step count test above.
+- Nights are missing more often in finals, so I will also report the share of missing
+  nights. Some of them may be nights with little or no sleep.
+- The step and bedtime questions give four exam tests, so I will correct their p-values
+  with the Holm method.
+
 **Secondary: recovery after leg surgery**
 
 I had leg surgery on 10 January 2025 and used crutches for six weeks.
@@ -64,11 +77,12 @@ I had leg surgery on 10 January 2025 and used crutches for six weeks.
 - H1: I walked more slowly and less evenly in those six weeks.
 - I will also plot weekly medians to see when they returned to the earlier level.
 
-**Exploratory: buying a car**
+**Exploratory: driving**
 
-I bought a car in August 2025. I will compare daily steps in the same calendar
-months before and after. I had already seen monthly step totals when I added
-this question, so it is exploratory and not a formal test.
+I did not drive in Istanbul before the surgery. I started driving about six weeks after
+it and have had my own car since September 2025. I will compare daily steps in September
+to December 2024 (no driving) and the same months of 2025 (own car). I had already seen
+monthly step totals when I added this question, so it is exploratory and not a formal test.
 
 ## Planned method
 
@@ -81,10 +95,20 @@ this question, so it is exploratory and not a formal test.
 3. Check whether the result holds after accounting for walk duration and hour.
 4. Train a model that predicts headphone use from speed, duration and hour.
 
+## Results so far
+
+[Notebook 2](notebooks/02_headphones_and_speed.ipynb): on the same day, I walk 0.09 km/h
+(2%) faster with headphones (95% CI 0.04 to 0.14, one-sided p < 0.001, 385 days). The
+effect is small and not stable: positive from 2022 to 2024, negative in 2025 and 2026.
+
 ## Known limitations
 
 - Headphone records do not show whether the audio was music, a podcast or a video.
+- Bedtime is an estimate: I may lie awake, or be up without carrying my phone.
 - Midterm dates are approximate, so real differences may look smaller than they are.
+- I started driving at about the same time as I stopped using crutches, so changes after
+  early 2025 cannot be assigned to one or the other.
+- I exercise more in summer, which may raise my steps around the spring finals in June.
 - This is observational data, so it cannot prove that headphones cause a change.
 - The phone only records walks when I carry it.
 
