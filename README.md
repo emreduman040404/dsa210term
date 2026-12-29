@@ -20,12 +20,23 @@ All data is my own, exported from Apple Health (April 2022 to December 2026).
 | Step count | 61,040 | Daily activity |
 | Walking asymmetry | 43,642 | Recovery after surgery |
 
-Raw data is not published here because it is personal health data.
+The notebooks run on four cleaned files in `data/processed/`:
+
+| File | One row per |
+|---|---|
+| `walks.csv` | Walking speed record: date, hour, length, speed and headphone use |
+| `daily_steps.csv` | Day: steps and exam period |
+| `nights.csv` | Night: estimated bedtime and wake time |
+| `asymmetry.csv` | Walking asymmetry record: date and value |
+
+I chose to publish these files so that others can check my results. The raw export is not
+published, because it also holds device details and health records that the project does not
+use. The files have no location, exact walking times or device names.
 
 ## Data cleaning
 
 - `src/extract_health.py` reads the export and keeps only the records needed.
-- `src/clean_data.py` removes duplicate records, measures how much of each walk
+- `src/clean_data.py` builds the files in `data/processed/`. It removes duplicate records, measures how much of each walk
   had audio, and labels every day by exam period.
 - Of 71,297 walking records, 2,839 are with headphones, 67,759 without, and 699
   are mixed and left out.
@@ -34,6 +45,23 @@ Raw data is not published here because it is personal health data.
 
 [Notebook 1](notebooks/01_exploration.ipynb) shows my daily steps, when I use
 headphones, my walking speed, and how my walking recovered after surgery.
+
+## How to run
+
+I used Python 3.13.
+
+```bash
+pip install -r requirements.txt
+jupyter notebook
+```
+
+Open any file in `notebooks/` and run it from top to bottom. Random seeds are fixed. To
+rebuild the processed files from your own Apple Health export:
+
+```bash
+python src/extract_health.py data/raw/export.zip data/raw/records.csv
+python src/clean_data.py data/raw/records.csv reference/exam_periods.csv data/processed
+```
 
 ## Hypotheses
 
