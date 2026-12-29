@@ -2,7 +2,7 @@
 
 DSA210 course project, Emre Duman, Sabancı University
 
-**Status:** headphone and exam tests done, recovery test and prediction model are next.
+**Status:** all hypothesis tests done, prediction model is next.
 
 ## Motivation
 
@@ -117,6 +117,12 @@ monthly step totals when I added this question, so it is exploratory and not a f
 - The night before an exam I go to bed about one hour later (95% CI 0.5 to 1.5 hours,
   Holm p < 0.001).
 - I am up between 03:00 and 06:00 on 75% of these nights, against 46% of normal nights.
+
+**Recovery after leg surgery** ([Notebook 6](notebooks/06_recovery.ipynb))
+- On crutches I walked about 40% slower: 2.6 km/h, against 4.3 km/h before (Holm p < 0.001).
+- Asymmetry rose from 2% to 78% (Holm p = 0.002). Crutches affect this measurement.
+- Speed and asymmetry were back in their earlier range in week 9, the third week without
+  crutches.
 
 ## Known limitations
 
