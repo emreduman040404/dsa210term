@@ -1,8 +1,11 @@
-"""Clean the extracted records and build the two analysis tables.
+"""Clean the extracted records and build the tables that the notebooks use.
 
-Usage: python src/clean_data.py data/records.csv reference/exam_periods.csv data
-Creates data/walks.csv (one row per walking speed record) and
-data/daily_steps.csv (one row per day).
+Usage: python src/clean_data.py data/raw/records.csv reference/exam_periods.csv data/processed
+Creates four files:
+- walks.csv: one row per walking speed record
+- daily_steps.csv: one row per day
+- nights.csv: estimated bedtime for each night
+- asymmetry.csv: one row per walking asymmetry record
 """
 import sys
 
@@ -98,6 +101,37 @@ def build_daily_steps(records, calendar):
     return daily
 
 
+def describe_night(steps, day):
+    """Bedtime is the start of the longest gap without steps, 20:00 to 14:00 next day.
+
+    Times are hours after midnight. Negative values are before midnight.
+    """
+    hour = pd.Timedelta(hours=1)
+    night = steps[(steps["end"] > day + 20 * hour) & (steps["start"] < day + 38 * hour)]
+    up_late = night["start"].between(day + 27 * hour, day + 30 * hour).any()
+    bedtime = wake_time = np.nan
+    if len(night) > 1:
+        last_end = night["end"].cummax().to_numpy()[:-1]
+        next_start = night["start"].to_numpy()[1:]
+        gaps = (next_start - last_end) / np.timedelta64(1, "h")
+        longest = gaps.argmax()
+        if 3 <= gaps[longest] <= 14:
+            bedtime = (pd.Timestamp(last_end[longest]) - day) / hour - 24
+            wake_time = (pd.Timestamp(next_start[longest]) - day) / hour - 24
+    return {"date": day, "bedtime": bedtime, "wake_time": wake_time, "up_late": int(up_late)}
+
+
+def build_nights(records, days):
+    steps = records[records["type"] == "StepCount"].sort_values("start")
+    return pd.DataFrame([describe_night(steps, day) for day in days])
+
+
+def build_asymmetry(records):
+    data = records[records["type"] == "WalkingAsymmetryPercentage"]
+    return pd.DataFrame({"date": data["start"].dt.normalize(),
+                         "asymmetry_pct": data["value"] * 100})
+
+
 def main(records_path, calendar_path, out_dir):
     records = load_records(records_path)
     date_columns = [c for c in pd.read_csv(calendar_path, nrows=0) if c != "term"]
@@ -106,6 +140,10 @@ def main(records_path, calendar_path, out_dir):
     daily = build_daily_steps(records, calendar)
     walks.to_csv(f"{out_dir}/walks.csv", index=False)
     daily.to_csv(f"{out_dir}/daily_steps.csv", index=False)
+    build_nights(records, daily["date"]).to_csv(
+        f"{out_dir}/nights.csv", index=False, float_format="%.4f")
+    build_asymmetry(records).to_csv(
+        f"{out_dir}/asymmetry.csv", index=False, float_format="%.4f")
     print(walks["group"].value_counts().to_string())
     counts = (walks[~walks["surgery_period"]].groupby(["date", "group"]).size()
               .unstack(fill_value=0))

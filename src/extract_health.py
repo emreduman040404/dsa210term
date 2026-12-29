@@ -1,6 +1,6 @@
 """Extract the needed records from an Apple Health export into a CSV file.
 
-Usage: python src/extract_health.py data/export.zip data/records.csv
+Usage: python src/extract_health.py data/raw/export.zip data/raw/records.csv
 """
 import csv
 import sys
