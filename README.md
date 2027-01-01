@@ -2,7 +2,35 @@
 
 DSA210 course project, Emre Duman, Sabancı University
 
-**Status:** analysis complete, final summary is next.
+My phone has recorded how I walk for more than four years. I used this data to answer three
+questions about myself.
+
+| Question | Answer |
+|---|---|
+| Do I walk faster with headphones? | I did until my leg surgery in January 2025. Since then I walk slower with them. |
+| Do I stay up late before exams? | Yes. I go to bed about one hour later on the night before an exam. |
+| How did I recover from the surgery? | My walking speed was back in its earlier range in week 9. |
+
+### Headphones: the effect changed direction
+
+![Headphone effect on walking speed in four periods](figures/headphones.png)
+
+I compare walks with and without headphones on the same day. Over all 385 days I am 2% faster
+with headphones, but this average hides two opposite patterns. The surgery, driving and new
+habits came at about the same time, so I cannot say which one caused the change.
+
+### Exams: later nights
+
+![Bedtime and late nights before exams](figures/exam_nights.png)
+
+I estimate bedtime from the longest gap without steps. Against comparable nights of the same
+term, I go to bed one hour later before an exam (95% CI 0.5 to 1.5 hours).
+
+### Surgery: nine weeks back to normal
+
+![Walking speed before and after surgery](figures/recovery.png)
+
+In the first six weeks after the surgery I walked about 40% slower than before.
 
 ## Motivation
 
@@ -36,8 +64,8 @@ use. The files have no location, exact walking times or device names.
 ## Data cleaning
 
 - `src/extract_health.py` reads the export and keeps only the records needed.
-- `src/clean_data.py` builds the files in `data/processed/`. It removes duplicate records, measures how much of each walk
-  had audio, and labels every day by exam period.
+- `src/clean_data.py` builds the files in `data/processed/`. It removes duplicate records,
+  measures how much of each walk had audio, and labels every day by exam period.
 - Of 71,297 walking records, 2,839 are with headphones, 67,759 without, and 699
   are mixed and left out.
 
@@ -62,6 +90,8 @@ rebuild the processed files from your own Apple Health export:
 python src/extract_health.py data/raw/export.zip data/raw/records.csv
 python src/clean_data.py data/raw/records.csv reference/exam_periods.csv data/processed
 ```
+
+The charts at the top come from `python figures/make_figures.py`.
 
 ## Hypotheses
 
@@ -118,7 +148,7 @@ monthly step totals when I added this question, so it is exploratory and not a f
 3. Check whether the result holds after accounting for walk duration and hour.
 4. Train a model that predicts headphone use from speed, duration and hour.
 
-## Results so far
+## Results in detail
 
 **Headphones and speed** ([Notebook 2](notebooks/02_headphones_and_speed.ipynb),
 [Notebook 3](notebooks/03_checks.ipynb))
